@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HumanIA - Proyecto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+        <nav>
+            <a href="#" class="logo">
+                <img src="Logo.png" alt="HumanIA Logo">
+            </a>
+            <ul>
+                <li><a href="#" id="nav-inicio" class="checked">Inicio</a></li>
+                <li><a href="#" id="nav-nosotros">Nosotros</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+            <div class="nav-controls">
+                <div class="loginBtn"><span class="fa fa-key"></span> Conectarse</div>
+                <div class="cancelBtn" style="display: none;"><span class="fa fa-times"></span></div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div id="inicio-section" class="affiche-stack">
+                <img src="1.png" usemap="#map-header" alt="Header" class="img-top">
+                <map name="map-header">
+                    <area target="" alt="Zoom sur le logo" title="Zoom sur le logo" href="javascript:void(0)" coords="1408,1642,80" shape="circle" onclick="zoomLogo()">
+                </map>
+
+                <div class="interactive-zone">
+                    <img src="2.png" usemap="#image-map" alt="Poster" class="img-bottom">
+                    <map name="image-map">
+                        <area target="" alt="Digital" href="javascript:void(0)" coords="465,854,278" shape="circle" onclick="mostrarInfo('digital')">
+                        <area target="" alt="Quadrature" href="javascript:void(0)" coords="1119,844,258" shape="circle" onclick="mostrarInfo('quadrature')">
+                        <area target="" alt="Pausa" href="javascript:void(0)" coords="477,1590,256" shape="circle" onclick="mostrarInfo('pause')">
+                        <area target="" alt="Impact" href="javascript:void(0)" coords="1117,1582,259" shape="circle" onclick="mostrarInfo('impact')">
+                    </map>
+                </div>
+            </div>
+
+            <div id="nosotros-section" class="nosotros-card">
+                <h2>¿Quiénes somos?</h2>
+                <p>
+                    Somos un equipo de 5 estudiantes apasionadas por la tecnología y la ética. 
+                    Nuestro proyecto, <strong>HumanIA</strong>, fue fundado el <strong>12 de febrero de 2024</strong> con la misión de informar sobre el impacto de la Inteligencia Artificial en nuestra sociedad.
+                </p>
+                <h3>Nuestro equipo:</h3>
+                <ul class="team-list">
+                    <li>Chaïma</li>
+                    <li>Savannah</li>
+                    <li>Lina</li>
+                    <li>Sirine</li>
+                    <li>Nirmin</li>
+                </ul>
+            </div>
+        </main>
+
+        <div class="formpage">
+            <form action="#">
+                <h2>Conexión</h2>
+                <input type="text" placeholder="Usuario" required>
+                <input type="password" placeholder="Contraseña" required>
+                <input type="submit" value="Entrar">
+            </form>
+        </div>
+
+        <div id="display-info" class="info-overlay">
+            <span class="close-btn" onclick="cerrarInfo()">&times;</span>
+            <h3 id="info-title"></h3>
+            <p id="info-content"></p>
+        </div>
+
+        <div id="zoom-overlay" class="info-overlay" style="text-align: center;">
+            <span class="close-btn" onclick="cerrarZoom()">&times;</span>
+            <img src="Logozoom.png" alt="Logo Zoom" style="width: 100%; border: 3px solid var(--negro); display: block; margin: 0 auto;">
+            <p style="margin-top: 15px; font-weight: 700; color: var(--rojo);">DETALLE DEL LOGOTIPO</p>
+        </div>
+
+        <footer>
+            <p>
+                <i class="fas fa-code"></i> Codé par 
+                <a href="https://www.instagram.com/lina_chkr.00/" target="_blank" class="lina-link">Lina</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/image-map-resizer/1.0.10/js/imageMapResizer.min.js"></script>
+    <script>
+        // --- Redimensionnement de TOUTES les cartes (1.png et 2.png) ---
+        function initResize() { 
+            imageMapResize(); 
+        }
+        window.onload = initResize;
+        window.onresize = initResize;
+
+        // --- Fonctions Zoom Logo (Image 1) ---
+        function zoomLogo() {
+            document.getElementById('zoom-overlay').classList.add('active');
+        }
+        function cerrarZoom() {
+            document.getElementById('zoom-overlay').classList.remove('active');
+        }
+
+        // --- Navigation ---
+        const navInicio = document.getElementById('nav-inicio');
+        const navNosotros = document.getElementById('nav-nosotros');
+        const sectionInicio = document.getElementById('inicio-section');
+        const sectionNosotros = document.getElementById('nosotros-section');
+
+        navNosotros.onclick = (e) => {
+            e.preventDefault();
+            sectionInicio.style.display = 'none';
+            sectionNosotros.style.display = 'block';
+            navNosotros.classList.add('checked');
+            navInicio.classList.remove('checked');
+        };
+
+        navInicio.onclick = (e) => {
+            e.preventDefault();
+            sectionInicio.style.display = 'flex';
+            sectionNosotros.style.display = 'none';
+            navInicio.classList.add('checked');
+            navNosotros.classList.remove('checked');
+        };
+
+        // --- Login ---
+        const loginBtn = document.querySelector('.loginBtn');
+        const cancelBtn = document.querySelector('.cancelBtn');
+        const formPage = document.querySelector('.formpage');
+
+        loginBtn.onclick = () => {
+            formPage.classList.add('active');
+            loginBtn.style.display = 'none';
+            cancelBtn.style.display = 'block';
+        };
+
+        cancelBtn.onclick = () => {
+            formPage.classList.remove('active');
+            loginBtn.style.display = 'block';
+            cancelBtn.style.display = 'none';
+        };
+        
+        // --- Popups data (Image 2) ---
+        const datos = {
+            'digital': { titulo: "Digital For The Planet", texto: "Digital For The Planet es una organización francesa creada en 2017 por Inès Leonarduzzi para promover la ecología digital..." },
+            'quadrature': { titulo: "La Quadrature du Net", texto: "La Quadrature du Net es una asociación francesa creada en 2008 para defender las libertades fundamentales en Internet..." },
+            'pause': { titulo: "Pause IA", texto: "Pause IA es una asociación francesa creada en septiembre de 2024 que alerta a los ciudadanos..." },
+            'impact': { titulo: "Impact IA", texto: "Impact AI es un colectivo francés que promueve una inteligencia artificial ética y responsable..." }
+        };
+
+        function mostrarInfo(key) {
+            document.getElementById('info-title').innerText = datos[key].titulo;
+            document.getElementById('info-content').innerText = datos[key].texto;
+            document.getElementById('display-info').classList.add('active');
+        }
+
+        function cerrarInfo() {
+            document.getElementById('display-info').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
